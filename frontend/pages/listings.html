@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Listings - RoomRental</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html">🏠 RoomRental</a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="listings.html" class="nav-link active">Listings</a>
+                <div id="auth-buttons">
+                    <a href="login.html" class="nav-link">Login</a>
+                    <a href="signup.html" class="nav-link btn-primary">Sign Up</a>
+                </div>
+                <div id="user-menu" style="display: none;">
+                    <div class="dropdown">
+                        <button class="dropdown-btn" id="user-name">
+                            <i class="fas fa-user"></i> Account
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="dashboard.html">Dashboard</a>
+                            <a href="my-bookings.html">My Bookings</a>
+                            <a href="wishlist.html">Wishlist</a>
+                            <a href="#" id="logout-btn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="section-title">All Properties</h1>
+        
+        <!-- Filters -->
+        <div class="filters-section">
+            <h3>Filter Properties</h3>
+            <div class="filters-grid">
+                <div>
+                    <label>Min Price (₹)</label>
+                    <input type="number" id="min-price" placeholder="Min Price">
+                </div>
+                <div>
+                    <label>Max Price (₹)</label>
+                    <input type="number" id="max-price" placeholder="Max Price">
+                </div>
+                <div>
+                    <label>Bedrooms</label>
+                    <select id="bedrooms">
+                        <option value="">Any</option>
+                        <option value="1">1 BHK</option>
+                        <option value="2">2 BHK</option>
+                        <option value="3">3+ BHK</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Sort By</label>
+                    <select id="sort">
+                        <option value="newest">Newest First</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+            <button id="apply-filters" class="btn" style="margin-top: 1rem;">Apply Filters</button>
+        </div>
+        
+        <!-- Properties Grid -->
+        <div id="properties-container" class="properties-grid">
+            <div class="loading">Loading properties...</div>
+        </div>
+        
+        <!-- Pagination -->
+        <div id="pagination"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RoomRental</h3>
+                    <p>Find your perfect room near college campus.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="listings.html">Listings</a>
+                    <a href="login.html">Login</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> support@roomrental.com</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

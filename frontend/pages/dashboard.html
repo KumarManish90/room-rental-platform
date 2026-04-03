@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RoomRental</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html">🏠 RoomRental</a>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="listings.html" class="nav-link">Listings</a>
+                <div id="user-menu">
+                    <div class="dropdown">
+                        <button class="dropdown-btn" id="user-name">
+                            <i class="fas fa-user"></i> Account
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="dashboard.html">Dashboard</a>
+                            <a href="my-bookings.html">My Bookings</a>
+                            <a href="wishlist.html">Wishlist</a>
+                            <a href="#" id="logout-btn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="section-title">My Dashboard</h1>
+        
+        <div class="dashboard-stats" id="dashboard-stats">
+            <div class="stat-card">
+                <h3>Total Bookings</h3>
+                <div class="stat-number" id="total-bookings">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Active Bookings</h3>
+                <div class="stat-number" id="active-bookings">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Wishlist Items</h3>
+                <div class="stat-number" id="wishlist-count">0</div>
+            </div>
+        </div>
+        
+        <div id="owner-section" style="display: none;">
+            <h2>My Properties</h2>
+            <button class="btn" onclick="window.location.href='add-property.html'" style="margin-bottom: 1rem;">
+                + Add New Property
+            </button>
+            <div id="my-properties" class="properties-grid"></div>
+        </div>
+        
+        <div id="user-section">
+            <h2>Recent Bookings</h2>
+            <div id="recent-bookings" class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Property</th><th>Check In</th><th>Check Out</th><th>Total Price</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="bookings-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        const user = Auth.getUser();
+        
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+        
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                // Load user's properties if owner
+                if (user.role === 'owner') {
+                    document.getElementById('owner-section').style.display = 'block';
+                    const properties = await apiRequest('/properties/my-properties');
+                    if (properties.success) {
+                        const container = document.getElementById('my-properties');
+                        container.innerHTML = properties.data.map(property => `
+                            <div class="property-card">
+                                <img src="${property.images[0] || 'https://via.placeholder.com/400x300'}" class="property-image">
+                                <div class="property-info">
+                                    <h3>${property.title}</h3>
+                                    <p>₹${property.price}/month</p>
+                                    <button onclick="editProperty('${property._id}')">Edit</button>
+                                    <button onclick="deleteProperty('${property._id}')">Delete</button>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+                
+                // Load bookings
+                const bookings = await apiRequest('/bookings/my-bookings');
+                if (bookings.success) {
+                    document.getElementById('total-bookings').textContent = bookings.data.length;
+                    document.getElementById('active-bookings').textContent = 
+                        bookings.data.filter(b => b.status === 'confirmed').length;
+                    
+                    const bookingsList = document.getElementById('bookings-list');
+                    bookingsList.innerHTML = bookings.data.slice(0, 5).map(booking => `
+                        <tr>
+                            <td>${booking.propertyId?.title || 'N/A'}</td>
+                            <td>${new Date(booking.checkInDate).toLocaleDateString()}</td>
+                            <td>${new Date(booking.checkOutDate).toLocaleDateString()}</td>
+                            <td>₹${booking.totalPrice}</td>
+                            <td><span class="status-${booking.status}">${booking.status}</span></td>
+                        </tr>
+                    `).join('');
+                }
+                
+                // Load wishlist count
+                const wishlist = await apiRequest('/users/wishlist');
+                if (wishlist.success) {
+                    document.getElementById('wishlist-count').textContent = wishlist.data.length;
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+        
+        loadDashboard();
+    </script>
+</body>
+</html>

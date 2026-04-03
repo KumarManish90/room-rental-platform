@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoomRental - Find Your Perfect Room</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html">🏠 ApnaGhar</a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="pages/listings.html" class="nav-link">Listings</a>
+                <div id="auth-buttons">
+                    <a href="pages/login.html" class="nav-link">Login</a>
+                    <a href="pages/signup.html" class="nav-link btn-primary">Sign Up</a>
+                </div>
+                <div id="user-menu" style="display: none;">
+                    <div class="dropdown">
+                        <button class="dropdown-btn" id="user-name">
+                            <i class="fas fa-user"></i> Account
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="pages/dashboard.html">Dashboard</a>
+                            <a href="pages/my-bookings.html">My Bookings</a>
+                            <a href="pages/wishlist.html">Wishlist</a>
+                            <a href="#" id="logout-btn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Your Perfect Room Near Gyan Ganga Institute Of Technology & Science ,College</h1>
+            <p>Discover safe, affordable, and comfortable rooms, PGs, and hostels</p>
+            <div class="search-bar">
+                <input type="text" id="search-location" placeholder="📍 Enter location (e.g., Downtown, College Area)">
+                <select id="search-type">
+                    <option value="">All Types</option>
+                    <option value="room">Room</option>
+                    <option value="pg">PG</option>
+                    <option value="hostel">Hostel</option>
+                    <option value="apartment">Apartment</option>
+                </select>
+                <input type="number" id="search-price" placeholder="💰 Max Price">
+                <button id="search-btn" class="btn-search">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="featured">
+        <div class="container">
+            <h2 class="section-title">Featured Properties</h2>
+            <div class="properties-grid" id="featured-properties">
+                <div class="loading">Loading amazing properties...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose RoomRental?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Verified Listings</h3>
+                    <p>All properties are verified for authenticity</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Best Prices</h3>
+                    <p>Get the best deals on rooms and PGs</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Near college campus</h3>
+                    <p>Properties located near major colleges</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>We're here to help you anytime</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RoomRental</h3>
+                    <p>Find your perfect room near college campus. Safe, affordable, and verified listings.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="pages/listings.html">Listings</a>
+                    <a href="pages/login.html">Login</a>
+                    <a href="pages/signup.html">Sign Up</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> support@apnaghar.com</p>
+                    <p><i class="fas fa-phone"></i> +91 9162074200</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RoomRental. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
